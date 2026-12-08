@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="Бюро переводов «Азимут»: перевод и локализация. Макет — модульная сетка и схема языковой пары.">
+  <title>Азимут — бюро переводов</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f4f6f8' stroke='%2312161c'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%230e5c56'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --paper: #ffffff;
+      --ink: #12161c;
+      --muted: #3e4652;
+      --line: #d5dbe3;
+      --teal: #0e5c56;
+      --display: "Unbounded", "Noto Sans", sans-serif;
+      --sans: "Onest", "Noto Sans", "Liberation Sans", sans-serif;
+      --mono: "IBM Plex Mono", "Noto Sans Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color-scheme: light;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    p, h1, h2, h3, figure, blockquote, figcaption { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+    a[href^="tel"] { white-space: nowrap; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    #content:focus { outline: none; }
+    ::selection { background: var(--teal); color: #fff; }
+    .skip {
+      position: absolute; left: 12px; top: -48px; background: var(--ink); color: #fff;
+      padding: 8px 12px; z-index: 40;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1140px, calc(100% - 32px)); margin-inline: auto; }
+    @media (min-width: 720px) { .wrap { width: min(1140px, calc(100% - 48px)); } }
+    .site-header { background: var(--paper); border-bottom: 1px solid var(--ink); }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "logo cta" "nav nav";
+      gap: 10px 16px;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .logo { grid-area: logo; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo svg { width: 32px; height: 32px; flex: 0 0 auto; }
+    .logo-words { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-name { font-family: var(--display); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.03em; }
+    .logo-kind { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
+    nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    nav a { text-decoration: none; font-size: 0.92rem; padding: 6px 0; }
+    nav a:hover { color: var(--teal); }
+    .header-cta { grid-area: cta; }
+    @media (min-width: 1040px) {
+      .site-header { position: sticky; top: 0; z-index: 20; }
+      .header-inner { grid-template-columns: auto 1fr auto; grid-template-areas: "logo nav cta"; }
+      nav { justify-content: flex-end; }
+      section { scroll-margin-top: 76px; }
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px;
+      background: var(--teal); color: #fff; border: 1px solid var(--teal); text-decoration: none;
+      font: inherit; cursor: pointer; line-height: 1;
+    }
+    .btn:hover { background: #0a3f3b; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-ghost:hover { background: var(--paper); }
+    .header-cta { min-height: 38px; padding: 0 12px; font-size: 0.92rem; }
+    .hero {
+      background-color: #eef1f4;
+      background-image:
+        linear-gradient(to right, rgba(18, 22, 28, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 22, 28, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-bottom: 1px solid var(--line);
+      padding: 36px 0 40px;
+    }
+    @media (min-width: 900px) { .hero { padding: 56px 0 48px; } }
+    .hero-grid { display: grid; gap: 28px; align-items: stretch; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); gap: 36px; } }
+    .kicker { font-family: var(--mono); font-size: 0.75rem; color: var(--teal); letter-spacing: 0.04em; margin-bottom: 12px; }
+    h1 {
+      font-family: var(--display); font-weight: 500; letter-spacing: -0.04em;
+      font-size: clamp(1.85rem, 3.5vw, 3.15rem); line-height: 1.16; max-width: 16ch; text-wrap: balance;
+    }
+    .lead { margin-top: 16px; max-width: 38rem; color: var(--ink); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .meta-row span { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--ink); padding: 4px 8px; background: var(--paper); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .frame {
+      position: relative; background: var(--paper); border: 1px solid var(--ink); padding: 22px 18px 16px; min-width: 0;
+    }
+    .tick { position: absolute; width: 8px; height: 8px; background: var(--teal); }
+    .tl { top: -1px; left: -1px; }
+    .tr { top: -1px; right: -1px; }
+    .bl { bottom: -1px; left: -1px; }
+    .br { bottom: -1px; right: -1px; }
+    .pair {
+      display: grid; grid-template-columns: 1fr; justify-items: center; gap: 8px; text-align: center;
+    }
+    @media (min-width: 560px) {
+      .pair { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: left; justify-items: stretch; }
+    }
+    .node .code { display: block; font-family: var(--display); font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; }
+    .node .cap { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .bridge { width: 1px; height: 28px; background: var(--ink); position: relative; }
+    @media (min-width: 560px) { .bridge { width: 56px; height: 1px; justify-self: center; } }
+    .bridge::after {
+      content: ""; position: absolute; left: -4px; bottom: -1px;
+      border: 5px solid transparent; border-top-color: var(--ink);
+    }
+    @media (min-width: 560px) {
+      .bridge::after { left: auto; right: -1px; top: -4px; bottom: auto; border: 5px solid transparent; border-left-color: var(--ink); }
+    }
+    .spec { margin-top: 18px; border-top: 1px solid var(--line); }
+    .spec div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    .spec dt { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); align-self: center; }
+    figcaption { margin-top: 12px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .block { padding: 36px 0; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: end; margin-bottom: 16px; }
+    .sec-kicker { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); }
+    h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+    .sec-lead { color: var(--muted); max-width: 36rem; }
+    .cells { display: grid; gap: 10px; }
+    @media (min-width: 640px) { .cells { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 980px) { .cells { grid-template-columns: repeat(4, 1fr); } }
+    .cells li, .steps li {
+      background: var(--paper); border: 1px solid var(--line); padding: 16px 14px 14px; min-width: 0; position: relative;
+    }
+    .cells li::before, .steps li::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 8px; height: 8px; background: var(--teal);
+    }
+    .idx { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); }
+    .cells h3, .steps h3 { margin: 8px 0 6px; font-size: 1.05rem; font-weight: 600; }
+    .cells p, .steps p { color: var(--muted); font-size: 0.95rem; hyphens: auto; }
+    .lang-layout { display: grid; gap: 18px; }
+    @media (min-width: 800px) { .lang-layout { grid-template-columns: 0.7fr 1.3fr; align-items: start; } }
+    .langs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); background: var(--paper); }
+    @media (min-width: 700px) { .langs { grid-template-columns: repeat(3, 1fr); } }
+    .langs li { padding: 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 0; }
+    .langs .code { font-family: var(--mono); font-size: 0.75rem; color: var(--teal); }
+    .langs .name { display: block; margin-top: 2px; }
+    .formats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .formats span { font-family: var(--mono); font-size: 0.75rem; background: var(--ink); color: #fff; padding: 4px 8px; }
+    .steps { display: grid; gap: 10px; }
+    @media (min-width: 700px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 980px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+    .steps .idx { font-size: 0.85rem; }
+    .price-frame { background: var(--paper); border: 1px solid var(--ink); }
+    .price-note { margin-top: 12px; }
+    .price-note a { color: var(--teal); }
+    .prices li { display: grid; gap: 4px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .prices li:last-child { border-bottom: 0; }
+    @media (min-width: 720px) {
+      .prices li { grid-template-columns: 14rem 8rem minmax(0, 1fr); gap: 12px 18px; align-items: baseline; }
+    }
+    .prices h3 { font-size: 1rem; }
+    .sum { font-family: var(--mono); color: var(--teal); }
+    .prices p { color: var(--muted); font-size: 0.95rem; }
+    .trust { display: grid; gap: 10px; }
+    @media (min-width: 800px) { .trust { grid-template-columns: repeat(4, 1fr); } }
+    .trust li { border-top: 2px solid var(--teal); padding-top: 10px; min-width: 0; }
+    .trust h3 { font-size: 1rem; margin-bottom: 6px; }
+    .trust p { color: var(--muted); font-size: 0.95rem; hyphens: auto; }
+    .quotes { display: grid; gap: 10px; }
+    @media (min-width: 800px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+    .quote { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--teal); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .badge { align-self: flex-start; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--teal); }
+    .quote blockquote p { hyphens: auto; }
+    .quote figcaption { color: var(--muted); font-size: 0.88rem; margin-top: auto; }
+    .order-frame { background: var(--paper); border: 1px solid var(--ink); padding: clamp(16px, 3vw, 28px); }
+    .contact-grid { display: grid; gap: 24px; }
+    @media (min-width: 860px) { .contact-grid { grid-template-columns: 0.7fr 1.3fr; } }
+    .contacts li { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+    .c-label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+    .tag { margin-left: 6px; color: var(--teal); }
+    .form-note { margin-bottom: 12px; color: var(--muted); }
+    .fields { display: grid; gap: 12px; }
+    @media (min-width: 700px) { .fields { grid-template-columns: 1fr 1fr; gap: 12px 14px; } }
+    .span-2 { grid-column: 1 / -1; }
+    @media (max-width: 699px) { .span-2 { grid-column: auto; } }
+    .fields label { display: grid; gap: 6px; font-size: 0.9rem; }
+    .req { color: var(--teal); }
+    input, select, textarea {
+      font: inherit; color: inherit; width: 100%; min-height: 46px; padding: 8px 10px;
+      border: 1px solid var(--ink); border-radius: 0; background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.2 L6 6.2 L11 1.2' fill='none' stroke='%230e5c56' stroke-width='1.4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; padding-right: 32px;
+    }
+    ::placeholder { color: #3e4652; opacity: 1; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+    .consent input { width: 1.1rem; height: 1.1rem; min-height: 0; margin-top: 0.25rem; accent-color: var(--teal); flex: 0 0 auto; }
+    .form-status { margin-top: 12px; font-weight: 600; }
+    .site-footer { border-top: 1px solid var(--ink); background: var(--paper); padding: 26px 0 36px; }
+    .footer-grid { display: grid; gap: 18px; }
+    @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.2fr 1fr 0.8fr; } }
+    .footer-name { font-family: var(--display); font-size: 1.1rem; }
+    .fine { color: var(--muted); margin-top: 6px; font-size: 0.92rem; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .footer-nav a { text-decoration: none; font-family: var(--mono); font-size: 0.78rem; }
+    .footer-nav a:hover { color: var(--teal); }
+    .copy { margin-top: 18px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="#12161c" stroke-width="1.4"></rect>
+          <path d="M9 24 L16 8 L23 24 M11.6 18.2 H20.4" fill="none" stroke="#0e5c56" stroke-width="1.5"></path>
+        </svg>
+        <span class="logo-words">
+          <span class="logo-name">Азимут</span>
+          <span class="logo-kind">бюро переводов</span>
+        </span>
+      </a>
+      <nav aria-label="Разделы страницы">
+        <a href="#services">Услуги</a>
+        <a href="#languages">Языки</a>
+        <a href="#process">Процесс</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#about">О бюро</a>
+        <a href="#order">Контакты</a>
+      </nav>
+      <a class="btn header-cta" href="#order">Заказать</a>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">AZM / перевод и локализация</p>
+          <h1>Смысл сохраняется. Язык меняется.</h1>
+          <p class="lead">Договоры, речь, интерфейсы. Пара языков, объём и срок — в оценке до старта. Редактор входит в письменный перевод.</p>
+          <div class="meta-row" aria-label="Условия">
+            <span>оценка · 1 день</span>
+            <span>договор</span>
+            <span>редактор включён</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#order">Заказать перевод</a>
+            <a class="btn btn-ghost" href="#pricing">Рассчитать стоимость</a>
+          </div>
+        </div>
+        <figure class="frame">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick tr" aria-hidden="true"></span>
+          <span class="tick bl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
+          <div class="pair">
+            <div class="node">
+              <span class="code">RU</span>
+              <span class="cap">Исходный язык</span>
+            </div>
+            <div class="bridge" aria-hidden="true"></div>
+            <div class="node">
+              <span class="code">EN</span>
+              <span class="cap">Целевой язык</span>
+            </div>
+          </div>
+          <dl class="spec">
+            <div><dt>Редактор</dt><dd>входит в письменный</dd></div>
+            <div><dt>Оценка</dt><dd>один рабочий день</dd></div>
+            <div><dt>Форматы</dt><dd>DOCX, PDF, PPTX, XLIFF</dd></div>
+          </dl>
+          <figcaption>Пример пары. В заявке укажете свою.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-01</p>
+            <h2 id="services-title">Услуги</h2>
+          </div>
+          <p class="sec-lead">Восемь типов работ. Состав и срок — в письме до старта.</p>
+        </header>
+        <ol class="cells">
+          <li>
+            <span class="idx">01</span>
+            <h3>Письменный перевод</h3>
+            <p>Договоры, отчёты, сайты и переписка. На каждом тексте переводчик и редактор.</p>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <h3>Устный перевод</h3>
+            <p>Последовательный и синхронный: переговоры, выступления, рабочие встречи.</p>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <h3>Нотариальный перевод</h3>
+            <p>Заверение подписи переводчика у нотариуса. Заранее скажем, какие оригиналы привезти.</p>
+          </li>
+          <li>
+            <span class="idx">04</span>
+            <h3>Апостиль и легализация</h3>
+            <p>Для документов, которые нужно показать за рубежом. Срок зависит от ведомства.</p>
+          </li>
+          <li>
+            <span class="idx">05</span>
+            <h3>Технический перевод</h3>
+            <p>Инструкции, спецификации, паспорта изделий, инженерные описания.</p>
+          </li>
+          <li>
+            <span class="idx">06</span>
+            <h3>Юридический перевод</h3>
+            <p>Контракты, уставы, доверенности, судебные и корпоративные документы.</p>
+          </li>
+          <li>
+            <span class="idx">07</span>
+            <h3>Медицинский перевод</h3>
+            <p>Выписки, заключения, исследования, тексты для клиник и регистрации.</p>
+          </li>
+          <li>
+            <span class="idx">08</span>
+            <h3>Локализация</h3>
+            <p>Интерфейсы, приложения и справка. Глоссарий заказчика сохраняем и отдаём вместе с текстом.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="languages" aria-labelledby="languages-title">
+      <div class="wrap lang-layout">
+        <header>
+          <p class="sec-kicker">SEC-02</p>
+          <h2 id="languages-title">Языковая сетка</h2>
+          <p class="sec-lead">С русского и на русский, а также между иностранными. Китайский по умолчанию упрощённый. Язык вне сетки подтверждаем до старта.</p>
+          <div class="formats" aria-label="Форматы файлов">
+            <span>DOCX</span><span>PDF</span><span>PPTX</span><span>XLSX</span><span>XLIFF</span><span>HTML</span>
+          </div>
+        </header>
+        <ul class="langs">
+          <li><span class="code">EN</span><span class="name">Английский</span></li>
+          <li><span class="code">DE</span><span class="name">Немецкий</span></li>
+          <li><span class="code">FR</span><span class="name">Французский</span></li>
+          <li><span class="code">ES</span><span class="name">Испанский</span></li>
+          <li><span class="code">IT</span><span class="name">Итальянский</span></li>
+          <li><span class="code">ZH</span><span class="name">Китайский</span></li>
+          <li><span class="code">AR</span><span class="name">Арабский</span></li>
+          <li><span class="code">TR</span><span class="name">Турецкий</span></li>
+          <li><span class="code">JA</span><span class="name">Японский</span></li>
+          <li><span class="code">KO</span><span class="name">Корейский</span></li>
+          <li><span class="code">PL</span><span class="name">Польский</span></li>
+          <li><span class="code">PT</span><span class="name">Португальский</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-03</p>
+            <h2 id="process-title">Как это устроено</h2>
+          </div>
+          <p class="sec-lead">Четыре шага. Оплата после согласованной оценки.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="idx">01</span>
+            <h3>Заявка</h3>
+            <p>Пишете, что перевести, с какого языка и на какой, к какому сроку. Файл можно описать, не прикладывая его к форме.</p>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <h3>Оценка</h3>
+            <p>Называем стоимость, срок и что входит в работу. До вашего согласия ничего не начинаем.</p>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <h3>Перевод</h3>
+            <p>Переводчик сдаёт текст, редактор проверяет смысл, термины и числа. Вопросы присылаем одним списком.</p>
+          </li>
+          <li>
+            <span class="idx">04</span>
+            <h3>Сдача</h3>
+            <p>Файл в нужном формате, счёт и акт. Заверение и апостиль — если они есть в заказе.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-04</p>
+            <h2 id="pricing-title">Ориентир по стоимости</h2>
+          </div>
+          <p class="sec-lead">Не прайс. Обычный срок, пара с русским. Точную сумму фиксируем до старта.</p>
+        </header>
+        <div class="price-frame">
+          <ul class="prices">
+            <li>
+              <h3>Письменный</h3>
+              <p class="sum">от&nbsp;900&nbsp;₽</p>
+              <p>Условная страница — 1&nbsp;800 знаков с пробелами, перевод и редактор.</p>
+            </li>
+            <li>
+              <h3>Нотариальный</h3>
+              <p class="sum">от&nbsp;1&nbsp;400&nbsp;₽</p>
+              <p>За страницу перевода. Госпошлина нотариуса считается отдельно.</p>
+            </li>
+            <li>
+              <h3>Устный</h3>
+              <p class="sum">от&nbsp;4&nbsp;000&nbsp;₽</p>
+              <p>Последовательный, за час. Минимум и выезд — в оценке. Синхрон по запросу.</p>
+            </li>
+            <li>
+              <h3>Апостиль и локализация</h3>
+              <p class="sum">по запросу</p>
+              <p>Срок апостиля зависит от ведомства. Локализацию считаем по файлам.</p>
+            </li>
+          </ul>
+        </div>
+        <p class="sec-lead price-note">Редкий язык, вёрстка и срочность меняют цену. Срочный заказ берём, только если успеваем без потери вычитки. <a href="#order">Получить точный расчёт</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-05</p>
+            <h2 id="about-title">О бюро</h2>
+          </div>
+          <p class="sec-lead">С 2012 года. На что можно опереться до первого заказа.</p>
+        </header>
+        <ul class="trust">
+          <li>
+            <h3>Опыт</h3>
+            <p>Отраслевые тексты и постоянные исполнители на языковой паре, а не случайный набор.</p>
+          </li>
+          <li>
+            <h3>Сертификаты</h3>
+            <p>Диплом или сертификат переводчика показываем до старта — копию присылаем по запросу.</p>
+          </li>
+          <li>
+            <h3>Конфиденциальность</h3>
+            <p>Файлы видит только тот, кто ведёт заказ. NDA подписываем. После сдачи можем удалить материалы.</p>
+          </li>
+          <li>
+            <h3>Договор</h3>
+            <p>Объём, срок и цена согласованы письменно. Для компаний — счёт и акт.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-06</p>
+            <h2 id="reviews-title">Отзывы</h2>
+          </div>
+          <p class="sec-lead">Три примера вёрстки. Это не отзывы реальных клиентов.</p>
+        </header>
+        <div class="quotes">
+          <figure class="quote">
+            <span class="badge">[ пример отзыва ]</span>
+            <blockquote>
+              <p>Текст отзыва — заглушка. Здесь будет короткая цитата клиента о сроке и точности юридического перевода.</p>
+            </blockquote>
+            <figcaption>Имя Фамилия, юридический отдел, компания (пример)</figcaption>
+          </figure>
+          <figure class="quote">
+            <span class="badge">[ пример отзыва ]</span>
+            <blockquote>
+              <p>Текст отзыва — заглушка. Здесь будет впечатление о последовательном переводе на переговорах.</p>
+            </blockquote>
+            <figcaption>Имя Фамилия, директор по развитию (пример)</figcaption>
+          </figure>
+          <figure class="quote">
+            <span class="badge">[ пример отзыва ]</span>
+            <blockquote>
+              <p>Текст отзыва — заглушка. Здесь будет отзыв частного клиента о нотариальном переводе документов.</p>
+            </blockquote>
+            <figcaption>Имя Фамилия, частный клиент (пример)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="order" aria-labelledby="order-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">SEC-07</p>
+            <h2 id="order-title">Заявка</h2>
+          </div>
+          <p class="sec-lead">Цена и срок — в ответ. Файл в форму не вкладывается: напишем, куда передать его безопасно.</p>
+        </header>
+        <div class="order-frame">
+          <div class="contact-grid">
+            <ul class="contacts">
+              <li>
+                <span class="c-label">Телефон <span class="tag">заглушка</span></span>
+                <a href="tel:+70000000000">+7&nbsp;(000)&nbsp;000-00-00</a>
+              </li>
+              <li>
+                <span class="c-label">Почта <span class="tag">заглушка</span></span>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </li>
+              <li>
+                <span class="c-label">Адрес <span class="tag">заглушка</span></span>
+                <span>г.&nbsp;Москва, ул.&nbsp;Примерная, д.&nbsp;1</span>
+              </li>
+              <li>
+                <span class="c-label">Часы</span>
+                <span>пн–пт, 10:00–19:00 мск</span>
+              </li>
+            </ul>
+            <form id="order-form" action="#order" method="post">
+              <p class="form-note">Поля со звёздочкой нужны для ответа. Демонстрационная форма: данные никуда не отправляются.</p>
+              <div class="fields">
+                <label><span>Имя <span class="req" aria-hidden="true">*</span></span>
+                  <input name="name" type="text" autocomplete="name" required>
+                </label>
+                <label><span>Телефон <span class="req" aria-hidden="true">*</span></span>
+                  <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                </label>
+                <label><span>Эл. почта <span class="req" aria-hidden="true">*</span></span>
+                  <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Компания
+                  <input name="company" type="text" autocomplete="organization">
+                </label>
+                <label><span>Услуга <span class="req" aria-hidden="true">*</span></span>
+                  <select name="service" required>
+                    <option value="" selected disabled>Выберите услугу</option>
+                    <option>Письменный перевод</option>
+                    <option>Устный перевод</option>
+                    <option>Нотариальный перевод</option>
+                    <option>Апостиль и легализация</option>
+                    <option>Технический перевод</option>
+                    <option>Юридический перевод</option>
+                    <option>Медицинский перевод</option>
+                    <option>Локализация</option>
+                    <option>Нужна консультация</option>
+                  </select>
+                </label>
+                <label><span>Языковая пара <span class="req" aria-hidden="true">*</span></span>
+                  <input name="pair" type="text" list="lang-pairs" placeholder="английский → русский" required>
+                </label>
+                <label>Объём
+                  <input name="volume" type="text" placeholder="12 страниц или 20 000 знаков">
+                </label>
+                <label>Когда нужно
+                  <input name="deadline" type="text" placeholder="20 декабря или «не срочно»">
+                </label>
+                <label class="span-2">Комментарий
+                  <textarea name="message" placeholder="Тема текста, нужен ли апостиль, есть ли глоссарий"></textarea>
+                </label>
+              </div>
+              <datalist id="lang-pairs">
+                <option value="английский → русский"></option>
+                <option value="русский → английский"></option>
+                <option value="немецкий → русский"></option>
+                <option value="русский → немецкий"></option>
+                <option value="французский → русский"></option>
+                <option value="китайский → русский"></option>
+                <option value="русский → китайский"></option>
+              </datalist>
+              <label class="consent">
+                <input name="consent" type="checkbox" required>
+                <span>Соглашаюсь на обработку персональных данных, чтобы бюро ответило на заявку. В этом макете данные не сохраняются. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <button class="btn" type="submit">Отправить заявку</button>
+              <p id="form-status" class="form-status" role="status" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Азимут</p>
+        <p class="fine">Макет. Бюро вымышленное. Контакты и отзывы — заглушки.</p>
+      </div>
+      <ul class="contacts">
+        <li>
+          <span class="c-label">Телефон <span class="tag">заглушка</span></span>
+          <a href="tel:+70000000000">+7&nbsp;(000)&nbsp;000-00-00</a>
+        </li>
+        <li>
+          <span class="c-label">Почта <span class="tag">заглушка</span></span>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+        </li>
+        <li>
+          <span class="c-label">Адрес <span class="tag">заглушка</span></span>
+          <span>г.&nbsp;Москва, ул.&nbsp;Примерная, д.&nbsp;1</span>
+        </li>
+      </ul>
+      <nav class="footer-nav" aria-label="Разделы в подвале">
+        <a href="#services">Услуги</a>
+        <a href="#languages">Языки</a>
+        <a href="#process">Процесс</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#about">О бюро</a>
+        <a href="#order">Контакты</a>
+        <a href="../index.html">Все макеты</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <p class="copy">© 2026 Бюро переводов «Азимут»</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("order-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var status = document.getElementById("form-status");
+      status.hidden = false;
+      status.textContent = "Это макет: заявка не отправлена и нигде не сохраняется.";
+    });
+  </script>
+</body>
+</html>
